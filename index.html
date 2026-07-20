@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSA Profit Calculator</title>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    background:#f5f7fb;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    max-width:420px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#1565c0;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+button{
+    width:48%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:first-of-type{
+    background:#1565c0;
+    color:white;
+}
+
+button:last-of-type{
+    background:#e53935;
+    color:white;
+}
+
+hr{
+    margin:20px 0;
+}
+
+.result p{
+    background:#eef5ff;
+    padding:10px;
+    border-radius:8px;
+    margin:10px 0;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>HSA Profit Calculator</h1>
+
+<label>ဝယ်ဈေး (ဘတ်)</label>
+<input type="number" id="buyPrice" placeholder="ဥပမာ 600">
+
+<label>သယ်ခ (ဘတ်)</label>
+<input type="number" id="shipping" placeholder="ဥပမာ 300">
+
+<label>အရေအတွက်</label>
+<input type="number" id="quantity" placeholder="ဥပမာ 62">
+
+<label>ငွေလဲနှုန်း</label>
+<input type="number" id="rate" value="132">
+
+<label>အမြတ် (%)</label>
+<input type="number" id="profit" value="30">
+
+<br><br>
+
+<button onclick="calculate()">တွက်မယ်</button>
+<button onclick="resetForm()">Reset</button>
+
+<hr>
+<div class="result">
+<h3>ရလဒ်</h3>
+
+<p>စုစုပေါင်းကုန်ကျငွေ : <span id="totalCost">0</span> ကျပ်</p>
+</div>
+<p>တစ်ခုချင်းကုန်ကျငွေ : <span id="costEach">0</span> ကျပ်</p>
+
+<p>အမြတ်ငွေ : <span id="profitMoney">0</span> ကျပ်</p>
+
+<p>စုစုပေါင်းရောင်းငွေ : <span id="totalSale">0</span> ကျပ်</p>
+<p><b style="color:#1565c0;font-size:20px;">
+တစ်ခုချင်းရောင်းဈေး :
+<span id="saleEach">0</span> ကျပ်
+</b></p>
+</div>
+
+<script>
+function calculate(){
+
+    let buy = Number(document.getElementById("buyPrice").value);
+    let ship = Number(document.getElementById("shipping").value);
+    let qty = Number(document.getElementById("quantity").value);
+    let rate = Number(document.getElementById("rate").value);
+    let profit = Number(document.getElementById("profit").value);
+
+    if(!buy || !qty || !rate){
+        alert("လိုအပ်တဲ့အချက်အလက်တွေ ဖြည့်ပါ");
+        return;
+    }
+
+    let totalCost = (buy + ship) * rate;
+    let costEach = totalCost / qty;
+
+    let profitMoney = totalCost * (profit / 100);
+
+    let totalSale = totalCost + profitMoney;
+let saleEach = totalSale / qty;
+    document.getElementById("totalCost").innerText =
+        totalCost.toLocaleString();
+
+    document.getElementById("costEach").innerText =
+        Math.round(costEach).toLocaleString();
+
+    document.getElementById("profitMoney").innerText =
+        Math.round(profitMoney).toLocaleString();
+
+    document.getElementById("totalSale").innerText =
+        Math.round(totalSale).toLocaleString();
+document.getElementById("saleEach").innerText =
+    Math.round(saleEach).toLocaleString();
+}
+
+function resetForm(){
+
+    document.getElementById("buyPrice").value="";
+    document.getElementById("shipping").value="";
+    document.getElementById("quantity").value="";
+    document.getElementById("rate").value=132;
+    document.getElementById("profit").value=30;
+
+    document.getElementById("totalCost").innerText="0";
+    document.getElementById("costEach").innerText="0";
+    document.getElementById("profitMoney").innerText="0";
+    document.getElementById("totalSale").innerText="0";
+document.getElementById("saleEach").innerText="0";
+}
+</script>
+
+</body>
+</html>
